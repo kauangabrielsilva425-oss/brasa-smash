@@ -176,7 +176,7 @@ export const siteConfig: SiteConfig = {
       title: 'Duplo smash no brioche com gergelim',
       detail:
         'Dois discos de 80g prensados na chapa, queijo cheddar derretido, molho cremoso da casa, anel de cebola, picles, tomate e alface crocante no brioche com gergelim.',
-      imageUrl: '/images/layers-classico.jpg',
+      imageUrl: '/images/layers-classico.webp',
       imageAlt: 'Clássico da Casa em camadas flutuantes: pão brioche com gergelim, molho cremoso, alface, tomate, cebola, picles, duplo smash com cheddar e base tostada',
       ingredients: [
         '2× smash bovino 80g',
@@ -186,7 +186,7 @@ export const siteConfig: SiteConfig = {
         'Tomate e alface',
         'Brioche com gergelim',
       ],
-      layerCuts: [0, 21.7, 30.2, 42.5, 53.3, 63.7, 81.9, 100],
+      layerCuts: [0, 21.74, 53.34, 63.8, 82.12, 100],
       topPercent: 18,
     },
     {
@@ -197,7 +197,7 @@ export const siteConfig: SiteConfig = {
       title: 'Duas carnes, bacon grosso e cebola caramelizada',
       detail:
         'Dois discos suculentos com cheddar duplo, fatias grossas de bacon crocante, cebola caramelizada, tomate assado, picles e molho cremoso no pão escuro com gergelim.',
-      imageUrl: '/images/layers-bacon.jpg',
+      imageUrl: '/images/layers-bacon.webp',
       imageAlt: 'Duplo Bacon Brasa em camadas flutuantes: pão escuro com gergelim, bacon em tiras grossas, duas carnes com cheddar duplo, cebola caramelizada, tomate assado, picles e base tostada',
       ingredients: [
         '2× blend bovino 90g',
@@ -207,7 +207,7 @@ export const siteConfig: SiteConfig = {
         'Tomate assado e picles',
         'Pão escuro com gergelim',
       ],
-      layerCuts: [0, 23.8, 36.1, 48.4, 61.8, 72.2, 80.3, 100],
+      layerCuts: [0, 23.78, 48.52, 62.07, 72.22, 100],
       topPercent: 40,
     },
     {
@@ -218,7 +218,7 @@ export const siteConfig: SiteConfig = {
       title: 'Blend alto 180g, cheddar e molho barbecue',
       detail:
         'Blend bovino de 180g selado na chapa, queijo cheddar derretido, bacon crocante, tomate, cebola, picles, alface crespa e molho barbecue defumado no brioche.',
-      imageUrl: '/images/layers-bbq.jpg',
+      imageUrl: '/images/layers-bbq.webp',
       imageAlt: 'Smokehouse BBQ em camadas flutuantes: brioche com gergelim, alface, cebola, bacon crocante, tomate, picles, carne 180g com cheddar e molho barbecue defumado e base tostada',
       ingredients: [
         'Blend bovino 180g',
@@ -228,7 +228,7 @@ export const siteConfig: SiteConfig = {
         'Alface, tomate e picles',
         'Brioche com gergelim',
       ],
-      layerCuts: [0, 25.1, 37.5, 49.7, 63.3, 76.8, 100],
+      layerCuts: [0, 100],
       topPercent: 64,
     },
     {
@@ -239,7 +239,7 @@ export const siteConfig: SiteConfig = {
       title: 'Blend artesanal com creme de abacate e folhas',
       detail:
         'Blend bovino de 180g finalizado com flor de sal, creme fresco de abacate, folhas de espinafre, lâminas crocantes de rabanete e pão artesanal com sementes.',
-      imageUrl: '/images/layers-verde.jpg',
+      imageUrl: '/images/layers-verde.webp',
       imageAlt: 'Verde da Casa em camadas flutuantes: pão artesanal com sementes, espinafre, creme de abacate, lâminas de rabanete, carne 180g com flor de sal e base tostada',
       ingredients: [
         'Blend bovino 180g',
@@ -249,7 +249,7 @@ export const siteConfig: SiteConfig = {
         'Flor de sal',
         'Pão artesanal com sementes',
       ],
-      layerCuts: [0, 26.8, 39.4, 52.4, 61.8, 76.4, 100],
+      layerCuts: [0, 26.48, 39.24, 52.13, 62.11, 100],
       topPercent: 84,
     },
   ],

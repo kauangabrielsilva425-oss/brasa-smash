@@ -63,12 +63,27 @@ export function BurgerAnatomySection({ layers }: BurgerAnatomySectionProps) {
     }
 
     setIsOpen(false);
-    const timer = window.setTimeout(() => setIsOpen(true), 300);
-    return () => window.clearTimeout(timer);
+    let rafA = 0;
+    let rafB = 0;
+    let timer = 0;
+
+    // Guarantee the closed frame commits before triggering the smooth open transition.
+    rafA = window.requestAnimationFrame(() => {
+      rafB = window.requestAnimationFrame(() => {
+        timer = window.setTimeout(() => setIsOpen(true), 460);
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(rafA);
+      window.cancelAnimationFrame(rafB);
+      window.clearTimeout(timer);
+    };
   }, [activeId, inView]);
 
   const cuts = activeBurger?.layerCuts ?? [0, 100];
   const sliceCount = Math.max(cuts.length - 1, 1);
+  const isSingleLayer = sliceCount === 1;
 
   return (
     <section
@@ -77,18 +92,6 @@ export function BurgerAnatomySection({ layers }: BurgerAnatomySectionProps) {
       className="anatomy-section"
       aria-labelledby="camadas-title"
     >
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-        <defs>
-          <filter id="layers-black-floor" colorInterpolationFilters="sRGB">
-            <feComponentTransfer>
-              <feFuncR type="linear" slope="1.06" intercept="-0.06" />
-              <feFuncG type="linear" slope="1.06" intercept="-0.06" />
-              <feFuncB type="linear" slope="1.06" intercept="-0.06" />
-            </feComponentTransfer>
-          </filter>
-        </defs>
-      </svg>
-
       <div className="container">
         <div className="anatomy-header">
           <p className="ember-eyebrow">Os burgers e ingredientes</p>
@@ -102,15 +105,15 @@ export function BurgerAnatomySection({ layers }: BurgerAnatomySectionProps) {
             {activeBurger && (
               <div
                 key={activeBurger.id}
-                className={`anatomy-stack ${isOpen ? 'is-open' : 'is-closed'}`}
+                className={`anatomy-stack ${isOpen ? 'is-open' : 'is-closed'} ${isSingleLayer ? 'is-single' : ''}`}
               >
                 {Array.from({ length: sliceCount }).map((_, index) => {
                   const topPct = cuts[index] ?? 0;
                   const bottomPct = cuts[index + 1] ?? 100;
                   const centerPct = (topPct + bottomPct) / 2;
-                  const closedShiftPct = (50 - centerPct) * 0.44;
+                  const closedShiftPct = isSingleLayer ? 0 : (50 - centerPct) * 0.32;
                   const style: SliceStyle = {
-                    clipPath: `inset(${topPct}% 0 ${100 - bottomPct}% 0)`,
+                    clipPath: isSingleLayer ? undefined : `inset(${topPct}% 0 ${100 - bottomPct}% 0)`,
                     zIndex: sliceCount - index,
                     '--closed-y': `${closedShiftPct.toFixed(2)}%`,
                     '--stagger': String(index),
@@ -124,8 +127,8 @@ export function BurgerAnatomySection({ layers }: BurgerAnatomySectionProps) {
                       aria-hidden={index !== 0}
                       className="anatomy-slice"
                       style={style}
-                      width={900}
-                      height={1200}
+                      width={864}
+                      height={1152}
                     />
                   );
                 })}
