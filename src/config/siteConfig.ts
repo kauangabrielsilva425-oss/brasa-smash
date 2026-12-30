@@ -186,6 +186,7 @@ export const siteConfig: SiteConfig = {
         'Tomate e alface',
         'Brioche com gergelim',
       ],
+      layerCuts: [0, 21.7, 30.2, 42.5, 53.3, 63.7, 81.9, 100],
       topPercent: 18,
     },
     {
@@ -206,6 +207,7 @@ export const siteConfig: SiteConfig = {
         'Tomate assado e picles',
         'Pão escuro com gergelim',
       ],
+      layerCuts: [0, 23.8, 36.1, 48.4, 61.8, 72.2, 80.3, 100],
       topPercent: 40,
     },
     {
@@ -226,6 +228,7 @@ export const siteConfig: SiteConfig = {
         'Alface, tomate e picles',
         'Brioche com gergelim',
       ],
+      layerCuts: [0, 25.1, 37.5, 49.7, 63.3, 76.8, 100],
       topPercent: 64,
     },
     {
@@ -246,6 +249,7 @@ export const siteConfig: SiteConfig = {
         'Flor de sal',
         'Pão artesanal com sementes',
       ],
+      layerCuts: [0, 26.8, 39.4, 52.4, 61.8, 76.4, 100],
       topPercent: 84,
     },
   ],

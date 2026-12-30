@@ -59,6 +59,7 @@ export interface BurgerLayerInfo {
   imageUrl: string;
   imageAlt: string;
   ingredients: string[];
+  layerCuts: number[];
   topPercent: number;
 }
 
