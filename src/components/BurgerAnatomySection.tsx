@@ -11,6 +11,18 @@ export function BurgerAnatomySection({ layers }: BurgerAnatomySectionProps) {
 
   return (
     <section id="camadas" className="anatomy-section" aria-labelledby="camadas-title">
+      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+        <defs>
+          <filter id="layers-black-floor" colorInterpolationFilters="sRGB">
+            <feComponentTransfer>
+              <feFuncR type="linear" slope="1.06" intercept="-0.06" />
+              <feFuncG type="linear" slope="1.06" intercept="-0.06" />
+              <feFuncB type="linear" slope="1.06" intercept="-0.06" />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
+
       <div className="container">
         <div className="anatomy-header">
           <p className="ember-eyebrow">Os burgers e ingredientes</p>
@@ -29,22 +41,12 @@ export function BurgerAnatomySection({ layers }: BurgerAnatomySectionProps) {
                   src={layer.imageUrl}
                   alt={layer.imageAlt}
                   className={`anatomy-photo ${isActive ? 'is-active' : ''}`}
-                  width={960}
+                  width={900}
                   height={1200}
                   aria-hidden={!isActive}
                 />
               );
             })}
-
-            {activeBurger && (
-              <div className="anatomy-caption" aria-live="polite">
-                <div>
-                  <span className="anatomy-caption-name">{activeBurger.label}</span>
-                  <span className="anatomy-caption-weight">{activeBurger.weight}</span>
-                </div>
-                <span className="anatomy-caption-price">{activeBurger.price}</span>
-              </div>
-            )}
           </div>
 
           <ul className="anatomy-list" aria-label="Hambúrgueres e ingredientes">

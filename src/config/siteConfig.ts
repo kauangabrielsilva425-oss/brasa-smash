@@ -176,8 +176,8 @@ export const siteConfig: SiteConfig = {
       title: 'Duplo smash no brioche com gergelim',
       detail:
         'Dois discos de 80g prensados na chapa, queijo cheddar derretido, molho cremoso da casa, anel de cebola, picles, tomate e alface crocante no brioche com gergelim.',
-      imageUrl: '/images/hero-burger.jpg',
-      imageAlt: 'Hambúrguer Clássico da Casa com dois discos smash, cheddar derretido, molho cremoso, picles, cebola, tomate e alface no brioche com gergelim',
+      imageUrl: '/images/layers-classico.jpg',
+      imageAlt: 'Clássico da Casa em camadas flutuantes: pão brioche com gergelim, molho cremoso, alface, tomate, cebola, picles, duplo smash com cheddar e base tostada',
       ingredients: [
         '2× smash bovino 80g',
         'Cheddar derretido',
@@ -196,8 +196,8 @@ export const siteConfig: SiteConfig = {
       title: 'Duas carnes, bacon grosso e cebola caramelizada',
       detail:
         'Dois discos suculentos com cheddar duplo, fatias grossas de bacon crocante, cebola caramelizada, tomate assado, picles e molho cremoso no pão escuro com gergelim.',
-      imageUrl: '/images/burger-bacon.jpg',
-      imageAlt: 'Hambúrguer Duplo Bacon Brasa com duas carnes, cheddar duplo, fatias grossas de bacon crocante, cebola caramelizada, tomate assado e picles no pão escuro com gergelim',
+      imageUrl: '/images/layers-bacon.jpg',
+      imageAlt: 'Duplo Bacon Brasa em camadas flutuantes: pão escuro com gergelim, bacon em tiras grossas, duas carnes com cheddar duplo, cebola caramelizada, tomate assado, picles e base tostada',
       ingredients: [
         '2× blend bovino 90g',
         'Bacon em tiras grossas',
@@ -216,8 +216,8 @@ export const siteConfig: SiteConfig = {
       title: 'Blend alto 180g, cheddar e molho barbecue',
       detail:
         'Blend bovino de 180g selado na chapa, queijo cheddar derretido, bacon crocante, tomate, cebola, picles, alface crespa e molho barbecue defumado no brioche.',
-      imageUrl: '/images/burger-trufado.jpg',
-      imageAlt: 'Hambúrguer Smokehouse BBQ com blend alto 180g, cheddar derretido, bacon crocante, alface crespa, tomate, cebola, picles e molho barbecue defumado no brioche',
+      imageUrl: '/images/layers-bbq.jpg',
+      imageAlt: 'Smokehouse BBQ em camadas flutuantes: brioche com gergelim, alface, cebola, bacon crocante, tomate, picles, carne 180g com cheddar e molho barbecue defumado e base tostada',
       ingredients: [
         'Blend bovino 180g',
         'Queijo cheddar',
@@ -236,8 +236,8 @@ export const siteConfig: SiteConfig = {
       title: 'Blend artesanal com creme de abacate e folhas',
       detail:
         'Blend bovino de 180g finalizado com flor de sal, creme fresco de abacate, folhas de espinafre, lâminas crocantes de rabanete e pão artesanal com sementes.',
-      imageUrl: '/images/burger-duplo.jpg',
-      imageAlt: 'Hambúrguer Verde da Casa com blend 180g, flor de sal, creme fresco de abacate, folhas de espinafre e lâminas de rabanete no pão artesanal com sementes',
+      imageUrl: '/images/layers-verde.jpg',
+      imageAlt: 'Verde da Casa em camadas flutuantes: pão artesanal com sementes, espinafre, creme de abacate, lâminas de rabanete, carne 180g com flor de sal e base tostada',
       ingredients: [
         'Blend bovino 180g',
         'Creme de abacate',
