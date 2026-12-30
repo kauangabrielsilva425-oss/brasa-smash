@@ -128,50 +128,37 @@
   color: var(--contrast-muted);
 }
 
-.metallic-panel {
-  margin-top: clamp(56px, 7vw, 96px);
+.knife-stage {
+  margin-top: clamp(44px, 6vw, 84px);
   position: relative;
-  height: clamp(160px, 22vw, 240px);
-  border-radius: 24px 24px 0 0;
-  background: var(--panel-grad);
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  padding: 28px clamp(20px, 4vw, 56px);
+  width: 100%;
+  padding: clamp(12px, 2vw, 24px) 0 8px;
 }
 
-.metallic-panel::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.34), transparent 38%, rgba(0, 0, 0, 0.36));
-  pointer-events: none;
+.chef-knife-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-.metallic-streak {
-  position: absolute;
-  top: -30%;
-  bottom: -30%;
-  width: 240px;
-  transform: translateX(-50%) skewX(-22deg);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.24),
-    transparent
-  );
-  filter: blur(22px);
-  pointer-events: none;
-  transition: left 260ms var(--ease-out-expo);
+.knife-sheen {
+  transition: transform 320ms var(--ease-out-expo);
+  will-change: transform;
 }
 
-.metallic-panel span {
-  position: relative;
-  z-index: 2;
-  color: rgba(255, 255, 255, 0.88);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
+.knife-etch {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  fill: rgba(242, 234, 211, 0.52);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knife-sheen {
+    transition: none;
+  }
 }
 
 /* Banner de Fechamento */
