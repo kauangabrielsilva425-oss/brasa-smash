@@ -52,8 +52,13 @@ export interface ProcessStep {
 export interface BurgerLayerInfo {
   id: string;
   label: string;
+  price: string;
+  weight: string;
   title: string;
   detail: string;
+  imageUrl: string;
+  imageAlt: string;
+  ingredients: string[];
   topPercent: number;
 }
 
