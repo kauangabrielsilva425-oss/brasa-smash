@@ -1,0 +1,235 @@
+/* Hero editorial: fundo preto liso + título monumental + hambúrguer 3D */
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  padding-top: var(--nav-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg);
+  background-image: var(--hero-glow), var(--hero-vignette);
+  background-size: 100% 100%, 100% 100%;
+}
+
+/* Única entrada coreografada da página (Apple deceleration curve) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-reveal {
+  animation: heroRise 780ms var(--ease-out-expo) both;
+}
+
+.hero-reveal.d1 { animation-delay: 60ms; }
+.hero-reveal.d2 { animation-delay: 140ms; }
+.hero-reveal.d3 { animation-delay: 220ms; }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(12px, 2.2vw, 32px);
+  padding-top: clamp(28px, 4vw, 52px);
+  padding-bottom: clamp(36px, 5vw, 60px);
+}
+
+.hero-eyebrow {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ember, var(--ink-muted));
+  margin-bottom: 18px;
+}
+
+/* Título monumental estilo BOKIS + script recortado sobreposto */
+.hero-headline-stack {
+  position: relative;
+  margin: 0;
+}
+
+.hero-headline-bokis {
+  display: block;
+  font-family: var(--font-bokis);
+  font-size: clamp(6.4rem, 14.5vw, 14.2rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.hero-script-overlay {
+  display: block;
+  position: relative;
+  z-index: 2;
+  margin-top: -0.36em;
+  margin-left: 0.06em;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(4.2rem, 9.2vw, 9rem);
+  line-height: 0.84;
+  color: var(--ink);
+  -webkit-text-stroke: 10px var(--script-stroke);
+  paint-order: stroke fill;
+  transform: rotate(-3.5deg);
+  transform-origin: left center;
+}
+
+.hero-headline-sub {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.3rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.hero-subcopy {
+  margin-top: 28px;
+  max-width: 44ch;
+  font-size: clamp(1.08rem, 1.4vw, 1.38rem);
+  line-height: 1.56;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.hero-cta-row {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.btn-hero {
+  min-height: 60px;
+  padding: 0 40px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  border-radius: 6px;
+}
+
+.hero-price-box {
+  padding-left: 22px;
+  border-left: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-price-box span {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.hero-price-box strong {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.hero-frame-slot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* Palco 3D WebGL: hambúrguer centralizado + queijo nascendo do teto absoluto */
+.editorial-frame-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1020px;
+}
+
+.hero-3d-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  overflow: visible;
+  background-color: transparent;
+}
+
+/* Mantém dimensão real na viewport atrás do canvas opaco para o Chrome decodificar a 60fps */
+.hero-decode-source {
+  position: absolute;
+  left: 20%;
+  top: 20%;
+  width: 320px;
+  height: 180px;
+  opacity: 0.01;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-3d-gl {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 155%;
+  z-index: 1;
+  display: block;
+  cursor: pointer;
+}
+
+/* Faixa contrastante full-width no rodapé da Hero */
+.hero-band {
+  position: relative;
+  z-index: 2;
+  background-color: var(--contrast-bg);
+  color: var(--contrast-ink);
+  border-top: 1px solid var(--contrast-line);
+}
+
+.hero-pillars {
+  padding: 26px 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+}
+
+.pillar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pillar-item strong {
+  font-size: 1.04rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pillar-item strong::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--accent);
+}
+
+.pillar-item span {
+  font-size: 0.92rem;
+  color: var(--contrast-muted);
+  line-height: 1.4;
+}

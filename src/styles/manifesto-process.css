@@ -1,0 +1,231 @@
+/* Seção Manifesto Contrastante (estilo Ostrel) */
+.manifesto-section {
+  background-color: var(--contrast-bg);
+  color: var(--contrast-ink);
+  padding-top: clamp(80px, 10vw, 136px);
+  overflow: hidden;
+}
+
+.manifesto-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--contrast-muted);
+}
+
+.manifesto-kicker-rule {
+  width: 36px;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+.manifesto-statement {
+  margin-top: 44px;
+  max-width: 26ch;
+  font-size: clamp(2.3rem, 4.9vw, 4.9rem);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.04em;
+}
+
+.manifesto-word {
+  color: var(--contrast-dim);
+  transition: color 340ms ease;
+}
+
+.manifesto-word.lit {
+  color: var(--contrast-ink);
+}
+
+.manifesto-tiles {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.2em 0 0.16em;
+  position: relative;
+}
+
+.manifesto-tile {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 0.16em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  line-height: 1;
+  transition: transform 360ms var(--ease-out-expo);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.manifesto-tile svg {
+  width: 48%;
+  height: 48%;
+  display: block;
+}
+
+.manifesto-tile.a {
+  background-color: var(--tile-a);
+  color: var(--contrast-ink);
+  z-index: 1;
+}
+
+.manifesto-tile.b {
+  background-color: var(--tile-b);
+  color: var(--contrast-ink);
+  margin-left: -0.22em;
+  z-index: 2;
+}
+
+.manifesto-tile.c {
+  background-color: var(--tile-c);
+  color: var(--tile-ink-c);
+  margin-left: -0.22em;
+  z-index: 3;
+}
+
+.manifesto-tiles:hover .manifesto-tile.a {
+  transform: translateX(-0.18em) rotate(-12deg);
+}
+
+.manifesto-tiles:hover .manifesto-tile.c {
+  transform: translateX(0.18em) rotate(12deg);
+}
+
+.manifesto-stats {
+  margin-top: clamp(56px, 8vw, 108px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--contrast-line);
+}
+
+.manifesto-stat {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.manifesto-stat + .manifesto-stat {
+  border-left: 1px solid var(--contrast-line);
+}
+
+.manifesto-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 5.6vw, 5.6rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+
+.manifesto-stat span {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.98rem;
+  color: var(--contrast-muted);
+}
+
+.metallic-panel {
+  margin-top: clamp(56px, 7vw, 96px);
+  position: relative;
+  height: clamp(160px, 22vw, 240px);
+  border-radius: 24px 24px 0 0;
+  background: var(--panel-grad);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 28px clamp(20px, 4vw, 56px);
+}
+
+.metallic-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.34), transparent 38%, rgba(0, 0, 0, 0.36));
+  pointer-events: none;
+}
+
+.metallic-streak {
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  width: 240px;
+  transform: translateX(-50%) skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    transparent
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  transition: left 260ms var(--ease-out-expo);
+}
+
+.metallic-panel span {
+  position: relative;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+/* Banner de Fechamento */
+.closing-banner {
+  margin-top: clamp(48px, 6vw, 76px);
+  padding: clamp(28px, 4.5vw, 48px);
+  border-radius: 10px;
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.closing-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  font-weight: 800;
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.closing-hours {
+  margin-top: 8px;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+}
+
+/* Rodapé */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 40px;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+}
+

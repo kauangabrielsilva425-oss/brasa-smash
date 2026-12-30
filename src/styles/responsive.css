@@ -1,0 +1,89 @@
+/* Responsividade até 360px */
+@media (max-width: 1024px) {
+  .hero-content,
+  .stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-frame-slot {
+    justify-content: center;
+  }
+
+  .editorial-frame-wrap {
+    max-width: 620px;
+    margin-top: 0;
+  }
+
+  .hero-3d-stage {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 820px) {
+  .nav-links,
+  .nav-cta,
+  .preset-switcher {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-pillars,
+  .manifesto-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .manifesto-stat + .manifesto-stat {
+    border-left: none;
+    border-top: 1px solid var(--contrast-line);
+  }
+}
+
+@media (max-width: 520px) {
+  .burger-deck-peek {
+    transform: translate3d(10px, 8px, 0) rotate(3deg) scale(0.96);
+  }
+
+  .ingredient-list {
+    grid-template-columns: 1fr;
+  }
+
+  .ledger-row {
+    padding: 14px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-reveal,
+  .burger-spotlight,
+  .burger-deck-card.is-under,
+  .burger-deck-card.enter-next,
+  .burger-deck-card.enter-prev,
+  .burger-deck-card.enter-next img,
+  .burger-deck-card.enter-prev img {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .burger-deck-peek,
+  .burger-deck-hit img,
+  .deck-btn-prev,
+  .deck-btn-next,
+  .deck-btn-prev svg,
+  .deck-btn-next svg,
+  .ledger-row,
+  .manifesto-word,
+  .manifesto-tile,
+  .metallic-streak {
+    transition: none;
+  }
+}
